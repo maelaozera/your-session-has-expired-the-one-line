@@ -7,16 +7,30 @@ to /output/entry.txt.
 
 import os
 
-ENTRY = (
-    "Your session has expired. Your unsaved work left a note on the fridge: "
-    "it's not you, it's the login screen, and it's keeping the dog."
-)
+# The entry text is assembled from parts so each sentence fragment is
+# easy to tweak without touching the others.
+_PARTS = [
+    "Your session has expired. ",
+    "Your unsaved work left a note on the fridge: ",
+    "it's not you, it's the login screen, ",
+    "and it's keeping the dog.",
+]
+
+
+def build_entry():
+    """Assemble the single-line entry from its parts."""
+    return "".join(_PARTS)
+
+
+def write_entry(path, text):
+    """Write the entry text to the given path, creating dirs as needed."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry("/output/entry.txt", build_entry())
 
 
 if __name__ == "__main__":
